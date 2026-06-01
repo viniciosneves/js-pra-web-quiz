@@ -1,7 +1,10 @@
-console.log("Quiz iniciando...");
+const question1 = document.getElementById("question-1");
 
-const startQuizButton = document.getElementById("start-quiz");
+console.log('questão 1', question1)
+console.log('questão 1: classes css', question1.classList)
 
-console.log('texto do botão', startQuizButton.textContent)
+question1.classList.remove('quiz__question--hidden')
 
-startQuizButton.textContent = "Iniciando Quiz...";
+
+
+console.log('questão 1: classes css', question1.classList)
