@@ -118,6 +118,36 @@ body {
   outline-offset: 3px;
 }
 
+/* Modifier: ação principal do quiz (iniciar ou finalizar) */
+.quiz__btn--start {
+  max-width: 22rem;
+}
+
+.quiz__btn:disabled,
+.quiz__btn--disabled {
+  color: #4a5568;
+  background: linear-gradient(180deg, #9ca3af 0%, #6b7280 40%, #4b5563 100%);
+  border-color: #9ca3af;
+  cursor: not-allowed;
+  box-shadow:
+    0 2px 0 #374151,
+    0 3px 8px rgba(0, 0, 0, 0.25);
+  filter: none;
+  transform: none;
+  opacity: 0.75;
+}
+
+.quiz__btn:disabled:hover,
+.quiz__btn:disabled:active,
+.quiz__btn--disabled:hover,
+.quiz__btn--disabled:active {
+  filter: none;
+  transform: none;
+  box-shadow:
+    0 2px 0 #374151,
+    0 3px 8px rgba(0, 0, 0, 0.25);
+}
+
 .quiz__question {
   display: flex;
   flex-direction: column;
@@ -203,6 +233,106 @@ body {
   outline-offset: 2px;
 }
 
+.quiz__answer--correct {
+  color: #ffffff;
+  background: linear-gradient(180deg, #2e7d32 0%, #1b5e20 100%);
+  border-color: #81c784;
+  box-shadow:
+    0 3px 0 #0d3d12,
+    0 0 16px rgba(129, 199, 132, 0.35),
+    inset 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+
+.quiz__answer--correct:hover {
+  background: linear-gradient(180deg, #388e3c 0%, #2e7d32 100%);
+  border-color: #a5d6a7;
+}
+
+.quiz__answer--wrong {
+  color: #ffffff;
+  background: linear-gradient(180deg, #c62828 0%, #8e0000 100%);
+  border-color: #ef9a9a;
+  box-shadow:
+    0 3px 0 #5c0000,
+    0 0 16px rgba(239, 154, 154, 0.3),
+    inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+
+.quiz__answer--wrong:hover {
+  background: linear-gradient(180deg, #d32f2f 0%, #c62828 100%);
+  border-color: #ffcdd2;
+}
+
+.quiz__answer:disabled,
+.quiz__answer--disabled {
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* Desabilitado sem acerto/erro — alternativas neutras */
+.quiz__answer:disabled:not(.quiz__answer--correct):not(.quiz__answer--wrong),
+.quiz__answer--disabled:not(.quiz__answer--correct):not(.quiz__answer--wrong) {
+  color: #9ca3af;
+  background: linear-gradient(180deg, #374151 0%, #1f2937 100%);
+  border-color: #4b5563;
+  box-shadow: 0 2px 0 #111827;
+  opacity: 0.7;
+}
+
+.quiz__answer:disabled:not(.quiz__answer--correct):not(.quiz__answer--wrong):hover,
+.quiz__answer--disabled:not(.quiz__answer--correct):not(.quiz__answer--wrong):hover,
+.quiz__answer:disabled:not(.quiz__answer--correct):not(.quiz__answer--wrong):active,
+.quiz__answer--disabled:not(.quiz__answer--correct):not(.quiz__answer--wrong):active {
+  background: linear-gradient(180deg, #374151 0%, #1f2937 100%);
+  border-color: #4b5563;
+  transform: none;
+  box-shadow: 0 2px 0 #111827;
+}
+
+/* Desabilitado mantendo indicação de acerto */
+.quiz__answer--correct:disabled,
+.quiz__answer--correct.quiz__answer--disabled {
+  color: #ffffff;
+  background: linear-gradient(180deg, #2e7d32 0%, #1b5e20 100%);
+  border-color: #81c784;
+  box-shadow:
+    0 2px 0 #0d3d12,
+    0 0 12px rgba(129, 199, 132, 0.25),
+    inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  opacity: 0.92;
+}
+
+.quiz__answer--correct:disabled:hover,
+.quiz__answer--correct.quiz__answer--disabled:hover,
+.quiz__answer--correct:disabled:active,
+.quiz__answer--correct.quiz__answer--disabled:active {
+  background: linear-gradient(180deg, #2e7d32 0%, #1b5e20 100%);
+  border-color: #81c784;
+  transform: none;
+}
+
+/* Desabilitado mantendo indicação de erro */
+.quiz__answer--wrong:disabled,
+.quiz__answer--wrong.quiz__answer--disabled {
+  color: #ffffff;
+  background: linear-gradient(180deg, #c62828 0%, #8e0000 100%);
+  border-color: #ef9a9a;
+  box-shadow:
+    0 2px 0 #5c0000,
+    0 0 12px rgba(239, 154, 154, 0.2),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  opacity: 0.92;
+}
+
+.quiz__answer--wrong:disabled:hover,
+.quiz__answer--wrong.quiz__answer--disabled:hover,
+.quiz__answer--wrong:disabled:active,
+.quiz__answer--wrong.quiz__answer--disabled:active {
+  background: linear-gradient(180deg, #c62828 0%, #8e0000 100%);
+  border-color: #ef9a9a;
+  transform: none;
+}
+
 .quiz__answer-text {
   margin: 0;
   pointer-events: none;
@@ -210,6 +340,7 @@ body {
 
 /* Modifiers — visibilidade durante a interação */
 
+.quiz__scoreboard--hidden,
 .quiz__btn--hidden,
 .quiz__question--hidden {
   display: none;
