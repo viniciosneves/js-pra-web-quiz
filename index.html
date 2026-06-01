@@ -15,10 +15,6 @@
             <p class="quiz__tagline">Teste seus conhecimentos com nosso quiz!</p>
         </header>
 
-        <div class="quiz__scoreboard quiz__scoreboard--hidden">
-            <p class="quiz__score">Pontuação: <span class="quiz__score-value" id="score">0</span></p>
-        </div>
-
         <button class="quiz__btn quiz__btn--start" id="start-quiz" type="button">
             Iniciar Quiz
         </button>
@@ -34,7 +30,7 @@
                 <button class="quiz__answer">
                     <span class="quiz__answer-text">Rio de Janeiro</span>
                 </button>
-                <button class="quiz__answer">
+                <button class="quiz__answer" data-correct>
                     <span class="quiz__answer-text">Brasília</span>
                 </button>
                 <button class="quiz__answer">
@@ -59,8 +55,8 @@
                 <button class="quiz__answer">
                     <span class="quiz__answer-text">Rio de Janeiro</span>
                 </button>
-                <button class="quiz__answer">
-                    <span class="quiz__answer-text">Brasília</span>
+                <button class="quiz__answer" data-correct>
+                    <span class="quiz__answer-text">Sergipe</span>
                 </button>
                 <button class="quiz__answer">
                     <span class="quiz__answer-text">Tocantins</span>
@@ -75,7 +71,7 @@
         </form>
         <form class="quiz__question quiz__question--hidden" id="question-3">
             <p class="quiz__question-number">Questão 3</p>
-            <p class="quiz__question-text">Qual é o maior do Brasil?</p>
+            <p class="quiz__question-text">Qual é o maior estado do Brasil?</p>
 
             <div class="quiz__answers">
                 <button class="quiz__answer">
@@ -84,8 +80,8 @@
                 <button class="quiz__answer">
                     <span class="quiz__answer-text">Rio de Janeiro</span>
                 </button>
-                <button class="quiz__answer">
-                    <span class="quiz__answer-text">Brasília</span>
+                <button class="quiz__answer" data-correct>
+                    <span class="quiz__answer-text">Amazonas</span>
                 </button>
                 <button class="quiz__answer">
                     <span class="quiz__answer-text">Tocantins</span>
@@ -98,6 +94,11 @@
                 </button>
             </div>
         </form>
+
+
+        <div class="quiz__scoreboard quiz__scoreboard--hidden">
+            <p class="quiz__score">Pontuação: <span class="quiz__score-value" id="score">0</span></p>
+        </div>
 
         <button class="quiz__btn quiz__btn--start quiz__btn--hidden" id="finish-quiz" type="button">
             Finalizar Quiz
