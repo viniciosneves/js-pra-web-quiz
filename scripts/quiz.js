@@ -4,78 +4,51 @@ const finishQuizButton = document.querySelector("#finish-quiz")
 const scoreBoard = document.querySelector('.quiz__scoreboard')
 const score = document.querySelector('#score')
 
-const question1 = document.querySelector("#question-1");
-const question2 = document.querySelector("#question-2");
-const question3 = document.querySelector("#question-3");
-
-startQuizButton.addEventListener('click', () => {
-    console.log('quiz iniciado')
-    startQuizButton.classList.add('quiz__btn--hidden')
-    question1.classList.remove('quiz__question--hidden')
-});
+// em vez de pegar questão por questão, pego todas de uma vez.
+// assim o código funciona pra 3 ou pra 30 questões sem mudar nada aqui.
+const questions = document.querySelectorAll('.quiz__question')
 
 let totalScore = 0;
 
-question1.addEventListener('submit', (event) => {
-    event.preventDefault()
-    console.log('questão 1 enviada')
-
-    const isCorrect = event.submitter.hasAttribute('data-correct')
-    console.log('marcou a certa?', isCorrect)
-
-    if (isCorrect) {
-        event.submitter.classList.add('quiz__answer--correct')
-        totalScore = totalScore + 10
-    } else {
-        event.submitter.classList.add('quiz__answer--wrong')
-    }
-    
-    question1.querySelectorAll('.quiz__answer').forEach(answer => {
-        answer.setAttribute('disabled', true)
-    })
-
-    question2.classList.remove('quiz__question--hidden')
+startQuizButton.addEventListener('click', () => {
+    startQuizButton.classList.add('quiz__btn--hidden')
+    // questions[0] é a primeira questão da lista
+    questions[0].classList.remove('quiz__question--hidden')
 });
 
-question2.addEventListener('submit', (event) => {
-    event.preventDefault()
-    console.log('questão 2 enviada')
-    const isCorrect = event.submitter.hasAttribute('data-correct')
-    console.log('marcou a certa?', isCorrect)
-    if (isCorrect) {
-        event.submitter.classList.add('quiz__answer--correct')
-        totalScore = totalScore + 10
-    } else {
-        event.submitter.classList.add('quiz__answer--wrong')
-    }
-    question2.querySelectorAll('.quiz__answer').forEach(answer => {
-        answer.setAttribute('disabled', true)
-    })
+// o pulo do gato: aquele listener gigante que se repetia 3x vira UM só,
+// registrado em cada questão. o "index" diz em qual questão a gente está.
+questions.forEach((question, index) => {
+    question.addEventListener('submit', (event) => {
+        event.preventDefault()
 
-    question3.classList.remove('quiz__question--hidden')
-});
+        const isCorrect = event.submitter.hasAttribute('data-correct')
 
-question3.addEventListener('submit', (event) => {
-    event.preventDefault()
-    console.log('questão 3 enviada')
-    const isCorrect = event.submitter.hasAttribute('data-correct')
-    console.log('marcou a certa?', isCorrect)
-    if (isCorrect) {
-        event.submitter.classList.add('quiz__answer--correct')
-        totalScore = totalScore + 10
-    } else {
-        event.submitter.classList.add('quiz__answer--wrong')
-    }
-    question3.querySelectorAll('.quiz__answer').forEach(answer => {
-        answer.setAttribute('disabled', true)
-    })
+        if (isCorrect) {
+            event.submitter.classList.add('quiz__answer--correct')
+            totalScore = totalScore + 10
+        } else {
+            event.submitter.classList.add('quiz__answer--wrong')
+        }
 
+        // depois de responder, trava todos os botões dessa questão
+        question.querySelectorAll('.quiz__answer').forEach(answer => {
+            answer.setAttribute('disabled', true)
+        })
 
-    score.textContent = totalScore
+        // a próxima questão é a que vem logo depois na lista
+        const nextQuestion = questions[index + 1]
 
-    scoreBoard.classList.remove('quiz__scoreboard--hidden')
-
-    finishQuizButton.classList.remove('quiz__btn--hidden')
+        if (nextQuestion) {
+            // ainda tem questão pela frente? mostra a próxima
+            nextQuestion.classList.remove('quiz__question--hidden')
+        } else {
+            // não tem próxima = essa era a última. hora de mostrar o placar
+            score.textContent = totalScore
+            scoreBoard.classList.remove('quiz__scoreboard--hidden')
+            finishQuizButton.classList.remove('quiz__btn--hidden')
+        }
+    });
 });
 
 finishQuizButton.addEventListener('click', () => {
